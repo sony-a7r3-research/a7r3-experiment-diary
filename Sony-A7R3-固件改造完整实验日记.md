@@ -27,7 +27,7 @@
   - [五、四层验证流程](#五四层验证流程)
   - [六、目录导航与配套代码仓库](#六目录导航与配套代码仓库)
     - [6.1 分卷记录与单文件合订本](#61-分卷记录与单文件合订本)
-    - [6.2 配套开源代码仓库（https://github.com/kan-xx）](#62-配套开源代码仓库httpsgithubcomkan-xx)
+    - [6.2 配套开源代码仓库（https://github.com/sony-a7r3-research）](#62-配套开源代码仓库httpsgithubcomsony-a7r3-research)
 - **[卷一：服务连接与固件解包（2026-10-20 — 2026-10-28）](#卷一服务连接与固件解包2026-10-20--2026-10-28)**
   - [2026-10-20（Day 1）：USB 服务连接、1.96 GB 逻辑闪存采集与固件解包](#2026-10-20day-1usb-服务连接196-gb-逻辑闪存采集与固件解包)
     - [Session 1.1（22:19–22:37 UTC+8）：macOS USB 驱动独占限制与 SENSER 0x0336 会话建立](#session-1122192237-utc8macos-usb-驱动独占限制与-senser-0x0336-会话建立)
@@ -278,18 +278,18 @@ flowchart TB
 - **[《Sony A7R III 固件研究与功能扩展实验记录》（单文件合订本）](#sony-a7r-iii-ilce-7rm3-fw-310-固件研究与功能扩展实验记录合订本)**  
   汇总本总纲与卷一至卷四全文，附章节跳转目录，便于全文检索与连续阅读。
 
-### 6.2 配套开源代码仓库（`https://github.com/kan-xx`）
+### 6.2 配套开源代码仓库（`https://github.com/sony-a7r3-research`）
 
 | 层级 | 开源代码仓库 | 对应分卷章节与模块内容 |
 |---|---|---|
-| **连接与会话层** | [`a7r3-usb-senser`](https://github.com/kan-xx/a7r3-usb-senser) | 卷一 §1.1–3.1：USB 模式分类门禁、USB3 `516B→1024B` 认证传输、`16B/2ms` 节流终端、`/tmp_bt` 内存暂存 |
-| **离线分析与仿真** | [`sony-fw-inspect`](https://github.com/kan-xx/sony-fw-inspect) | 卷一 §1.2–2.3 & 卷三：逻辑闪存 30 块静默调和、16 分区与 `WBI1` 有界解包、`DT_RELCOUNT=0` 修补器、Unicorn 无桩框架 |
-| **机内常驻底座** | [`a7r3-boot-runtime`](https://github.com/kan-xx/a7r3-boot-runtime) | 卷二 §4.1–6.3 & 卷三 §6B/9 & 卷四 §5.1：`libIMDB.so` 纯数据扩展、单次冷启动重试 `boot-guard`、断电自愈宿主、`nlink>=1` 发布器 |
-| **内核探针与隔离** | [`a7r3-kernel-video-quarantine`](https://github.com/kan-xx/a7r3-kernel-video-quarantine) | 卷三 §1–7：Linux `.ko` 动态探针、`br_native_fence_only` 总线隔离栅栏、GIC/DMM/SGC 门控与 4K60/包围对焦验证集 |
-| **快门音效后端** | [`a7r3-custom-shutter`](https://github.com/kan-xx/a7r3-custom-shutter) | 卷一 §2.1 & 卷二 §4.2–6.2 & 卷四 §2.3：`AudioIP` 32B 残差编解码、动态 `'A'..'Z'` SD 加载、`16 ms` 曝光钩子与双队列连拍抢占 |
-| **原生视图与菜单** | [`a7r3-native-ui`](https://github.com/kan-xx/a7r3-native-ui) | 卷二 §4.2/6.3 & 卷四 §1.2：自有 27 槽 C++ `View` 虚表（`View 0xFFC`）、`WidgetServer` 中文渲染、`@VFFC` 原子路由与 `scene-current` 检视器 |
-| **全界面触控与手势** | [`a7r3-full-touch`](https://github.com/kan-xx/a7r3-full-touch) | 卷四 §1.1–6.1：`ViewSystem+0x14` 输入回调桥、`20 ms` 排空栅栏、`MENU/Fn/IroiroCon/0xFFC` 路由与 JPEG/RAW 回放双指捏合缩放 V17 |
-| **创意外观与 LUT** | [`a7r3-creative-look-lut`](https://github.com/kan-xx/a7r3-creative-look-lut) | 卷四 §6.2：Sony `.ARW` `SR2SubIFD` 解密、α7 V `FL2/FL3` 参数差分提取与 CamCore `5×9×9`（8-Bank `1,620 B`）硬件 3D LUT 编解码 |
+| **连接与会话层** | [`a7r3-usb-senser`](https://github.com/sony-a7r3-research/a7r3-usb-senser) | 卷一 §1.1–3.1：USB 模式分类门禁、USB3 `516B→1024B` 认证传输、`16B/2ms` 节流终端、`/tmp_bt` 内存暂存 |
+| **离线分析与仿真** | [`sony-fw-inspect`](https://github.com/sony-a7r3-research/sony-fw-inspect) | 卷一 §1.2–2.3 & 卷三：逻辑闪存 30 块静默调和、16 分区与 `WBI1` 有界解包、`DT_RELCOUNT=0` 修补器、Unicorn 无桩框架 |
+| **机内常驻底座** | [`a7r3-boot-runtime`](https://github.com/sony-a7r3-research/a7r3-boot-runtime) | 卷二 §4.1–6.3 & 卷三 §6B/9 & 卷四 §5.1：`libIMDB.so` 纯数据扩展、单次冷启动重试 `boot-guard`、断电自愈宿主、`nlink>=1` 发布器 |
+| **内核探针与隔离** | [`a7r3-kernel-video-quarantine`](https://github.com/sony-a7r3-research/a7r3-kernel-video-quarantine) | 卷三 §1–7：Linux `.ko` 动态探针、`br_native_fence_only` 总线隔离栅栏、GIC/DMM/SGC 门控与 4K60/包围对焦验证集 |
+| **快门音效后端** | [`a7r3-custom-shutter`](https://github.com/sony-a7r3-research/a7r3-custom-shutter) | 卷一 §2.1 & 卷二 §4.2–6.2 & 卷四 §2.3：`AudioIP` 32B 残差编解码、动态 `'A'..'Z'` SD 加载、`16 ms` 曝光钩子与双队列连拍抢占 |
+| **原生视图与菜单** | [`a7r3-native-ui`](https://github.com/sony-a7r3-research/a7r3-native-ui) | 卷二 §4.2/6.3 & 卷四 §1.2：自有 27 槽 C++ `View` 虚表（`View 0xFFC`）、`WidgetServer` 中文渲染、`@VFFC` 原子路由与 `scene-current` 检视器 |
+| **全界面触控与手势** | [`a7r3-full-touch`](https://github.com/sony-a7r3-research/a7r3-full-touch) | 卷四 §1.1–6.1：`ViewSystem+0x14` 输入回调桥、`20 ms` 排空栅栏、`MENU/Fn/IroiroCon/0xFFC` 路由与 JPEG/RAW 回放双指捏合缩放 V17 |
+| **创意外观与 LUT** | [`a7r3-creative-look-lut`](https://github.com/sony-a7r3-research/a7r3-creative-look-lut) | 卷四 §6.2：Sony `.ARW` `SR2SubIFD` 解密、α7 V `FL2/FL3` 参数差分提取与 CamCore `5×9×9`（8-Bank `1,620 B`）硬件 3D LUT 编解码 |
 
 ---
 
